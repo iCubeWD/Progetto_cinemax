@@ -14,14 +14,14 @@ public class Prenotazione {
 
     // costruttore + getter
 
-    public Prenotazione(String codice, String nome, String cognome, Proiezione proiezione, int numeroBiglietti, double costoUnitario, double costoTotale) {
+    public Prenotazione(String codice, String nome, String cognome, Proiezione proiezione, int numeroBiglietti, double costoUnitario) {
         this.codice = codice;
         this.nome = nome;
         this.cognome = cognome;
         this.proiezione = proiezione;
         this.numeroBiglietti = numeroBiglietti;
         this.costoUnitario = costoUnitario;
-        this.costoTotale = costoTotale;
+
 
     }
 
@@ -49,9 +49,7 @@ public class Prenotazione {
         return costoUnitario;
     }
 
-    public double getCostoTotale() {
-        return costoTotale;
-    }
+
 
     @Override
     public String toString() {
