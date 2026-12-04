@@ -36,7 +36,7 @@ public class PrenotazioneService {
 
             ProiezioniService p = new ProiezioniService();
 
-            Proiezione prj = p.cercaProiezioneDaDataOra(((LocalDateTime)c[1]));
+            Proiezione prj = p.cercaProiezioneDaDataOra((LocalDateTime)c[2]);
 
             Prenotazione f = new Prenotazione(c[0],c[1],c[2],c[3]);
             //c0 = codice, c1 = username, c2 = data_ora_biglietti, c3 = numero_biglietti
@@ -45,12 +45,36 @@ public class PrenotazioneService {
         }
     }
 
-    public List<Proiezione> cercaPrenotazioni(String titolo, String genere, LocalDate dataInizio, LocalDate datafine, Double prezzomin, Double prezzomax) {
-        List<Proiezione> risultato = new ArrayList<>();
 
-        for(Proiezione p : proiezioni){
-            risultato.add(p);
-        } return risultato;
+        public List<Proiezione> cercaPrenotazioni(String codice, String nome, String cognome, String titolo, LocalDate dataInizio, LocalDate datafine) {
+            List<Proiezione> risultato = new ArrayList<>();
 
-    }
+            for(Proiezione p : proiezioni){
+
+                //codice della prenotazione
+                if(codice!=null && !p.getCodice().getCodice().toLowerCase().equals(codice.toLowerCase()))
+                    continue;
+
+                //nome e cognome
+                if(nome!=null && !p.getNome().getNome().toLowerCase().equals(nome.toLowerCase()))
+                    continue;
+                if(cognome!=null && !p.getCognome().getCognome().toLowerCase().equals(cognome.toLowerCase()))
+                    continue;
+
+                // titolo, anche parziale
+                if(titolo!=null && !p.getFilm().getTitolo().toLowerCase().contains(titolo.toLowerCase()))
+                    continue;
+
+                //intervallo di date
+                LocalDate giorno = p.getDataOra().toLocalDate();
+                if(dataInizio != null && giorno.isBefore(dataInizio))
+                    continue;
+                if(datafine != null && giorno.isAfter(datafine))
+                    continue;
+
+                risultato.add(p);
+
+            } return risultato;
+
+        }
 }

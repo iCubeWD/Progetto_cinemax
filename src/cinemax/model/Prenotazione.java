@@ -5,16 +5,23 @@ import java.time.LocalDateTime;
 public class Prenotazione {
 
     private final String codice;
-    private final String username;     // chi ha prenotato
-    private Proiezione proiezione;
-    private int numBiglietti;
+    private final String nome;
+    private final String cognome;
+    private final Proiezione proiezione;
+    private final int numeroBiglietti;
+    private final double costoUnitario;
+    private final double costoTotale;
+
     // costruttore + getter
 
-    public Prenotazione(String codice, String username, int numBiglietti, Proiezione proiezione) {
+    public Prenotazione(String codice, String nome, String cognome, Proiezione proiezione, int numeroBiglietti, double costoUnitario, double costoTotale) {
         this.codice = codice;
-        this.username = username;
-        this.numBiglietti = numBiglietti;
+        this.nome = nome;
+        this.cognome = cognome;
         this.proiezione = proiezione;
+        this.numeroBiglietti = numeroBiglietti;
+        this.costoUnitario = costoUnitario;
+        this.costoTotale = costoTotale;
 
     }
 
@@ -22,37 +29,34 @@ public class Prenotazione {
         return codice;
     }
 
-    public String getUsername() {
-        return username;
+    public String getNome() {
+        return nome;
     }
 
-    public int getNumBiglietti() {
-        return numBiglietti;
+    public String getCognome() {
+        return cognome;
     }
 
     public Proiezione getProiezione() {
         return proiezione;
     }
 
-    public double getTotale() {
-        return this.numBiglietti * proiezione.getPrezzo();
+    public int getNumeroBiglietti() {
+        return numeroBiglietti;
     }
 
-    public void setNumBiglietti(int numBiglietti) {
-        this.numBiglietti = numBiglietti;
+    public double getCostoUnitario() {
+        return costoUnitario;
     }
 
-
-    public void setProiezione(Proiezione proiezione) {
-        this.proiezione = proiezione;
+    public double getCostoTotale() {
+        return costoTotale;
     }
 
     @Override
     public String toString() {
-        return "Prenotazione " + codice + " - cliente: " + username
-                + "\n  " + proiezione
-                + "\n  " + numBiglietti + " biglietti, totale "
-                + String.format("%.2f", getTotale()) + " €";
+        String cliente = (nome + " " + cognome).trim();
+        return "Prenotazione " + codice + " - cliente: " + cliente + "\n  " + proiezione + "\n  " + numeroBiglietti + " biglietti, unitario " + String.format("%.2f", costoUnitario) + " €, totale " + String.format("%.2f", costoTotale) + " €";
     }
 
 }
