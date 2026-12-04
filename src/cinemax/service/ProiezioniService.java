@@ -99,7 +99,19 @@ public class ProiezioniService {
             System.out.println("Durata: " + p.getFilm().getDurataMinuti() + " minuti");
         }
 
+
     }
+
+
+
+    public Proiezione cercaProiezioneDaDataOra(LocalDateTime dt) {
+        for(Proiezione p : proiezioni)
+            if(p.getDataOra() == dt)
+                return p;
+
+        return null;
+    }
+
      }
 
 
