@@ -38,8 +38,8 @@ public class PrenotazioneService {
 
             Proiezione prj = p.cercaProiezioneDaDataOra(((LocalDateTime)c[1]));
 
-            Prenotazione f = new Prenotazione(c[1],c[2],c[3],c[4]);
-            //c1 = codice, c2 = username, c3 = data_ora_biglietti, c4 = numero_biglietti
+            Prenotazione f = new Prenotazione(c[0],c[1],c[2],c[3]);
+            //c0 = codice, c1 = username, c2 = data_ora_biglietti, c3 = numero_biglietti
 
             prenotazioni.add(p);
         }
