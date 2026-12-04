@@ -34,11 +34,17 @@ public class PrenotazioneService {
             }
             String[] c = righe.get(i).split(";", -1);
 
-            ProiezioniService p = new ProiezioniService();
+            LocalDateTime dataOra = LocalDateTime.parse(c[2].trim(), FORMATO_FILE);
+            Proiezione prj = proiezioniService.cercaProiezioneDaDataOra(dataOra);
 
-            Proiezione prj = p.cercaProiezioneDaDataOra((LocalDateTime)c[2]);
+            double costoUnitario;
+            if (prj != null) {
+                costoUnitario = prj.getPrezzo();
+            } else {
+                costoUnitario = 0.0;
+            }
 
-            Prenotazione f = new Prenotazione(c[0],c[1],c[2],c[3]);
+            Prenotazione f = new Prenotazione(c[0].trim(), c[1].trim(), // se in Prenotazione hai nome/cognome e nel CSV c'è username, qui va nome o username "",          // cognome (o aggiungi un campo/colonna dedicata se ti serve) prj, Integer.parseInt(c[3].trim()), costoUnitario);
             //c0 = codice, c1 = username, c2 = data_ora_biglietti, c3 = numero_biglietti
 
             prenotazioni.add(p);
@@ -46,35 +52,80 @@ public class PrenotazioneService {
     }
 
 
-        public List<Proiezione> cercaPrenotazioni(String codice, String nome, String cognome, String titolo, LocalDate dataInizio, LocalDate datafine) {
-            List<Proiezione> risultato = new ArrayList<>();
+    public List<Prenotazione> cercaPrenotazioni(String codice, Utente u, String titolo, LocalDate dataInizio, LocalDate datafine) {
+        List<Prenotazione> risultato = new ArrayList<>();
 
-            for(Proiezione p : proiezioni){
+        for(Prenotazione p : prenotazioni){
 
-                //codice della prenotazione
-                if(codice!=null && !p.getCodice().getCodice().toLowerCase().equals(codice.toLowerCase()))
-                    continue;
+            //codice della prenotazione
+            if(codice!=null && !p.getCodice().toLowerCase().equals(codice.toLowerCase()))
+                continue;
 
-                //nome e cognome
-                if(nome!=null && !p.getNome().getNome().toLowerCase().equals(nome.toLowerCase()))
-                    continue;
-                if(cognome!=null && !p.getCognome().getCognome().toLowerCase().equals(cognome.toLowerCase()))
-                    continue;
+            //nome e cognome
+            if(nome!=null && !p.getNome().toLowerCase().equals(nome.toLowerCase()))
+                continue;
+            if(cognome!=null && !p.getCognome().toLowerCase().equals(cognome.toLowerCase()))
+                continue;
 
-                // titolo, anche parziale
-                if(titolo!=null && !p.getFilm().getTitolo().toLowerCase().contains(titolo.toLowerCase()))
-                    continue;
+            // titolo, anche parziale
+            if(titolo!=null && !p.getProiezione().getFilm().getTitolo().toLowerCase().contains(titolo.toLowerCase()))
+                continue;
 
                 //intervallo di date
-                LocalDate giorno = p.getDataOra().toLocalDate();
-                if(dataInizio != null && giorno.isBefore(dataInizio))
+            if (dataInizio != null || datafine != null) {
+                if (p.getProiezione() == null || p.getProiezione().getDataOra() == null) {
                     continue;
-                if(datafine != null && giorno.isAfter(datafine))
+                }
+                LocalDate giorno = p.getProiezione().getDataOra().toLocalDate();
+                if (dataInizio != null && giorno.isBefore(dataInizio)) {
                     continue;
+                }
+                if (datafine != null && giorno.isAfter(datafine)) {
+                    continue;
+                }
+            }
 
                 risultato.add(p);
 
             } return risultato;
 
         }
+
+    public void visualizzaPrenotazioni(List<Prenotazione> risultati, int scelta) {
+        if (risultati == null  scelta < 1  scelta > risultati.size()) {
+            System.out.println("Selezione non valida.");
+            return;
+        }
+
+        Prenotazione p = risultati.get(scelta - 1);
+        System.out.println("\n=== DETTAGLI PRENOTAZIONE ===");
+        System.out.println("Codice: " + p.getCodice());
+
+        if (p.getUtente() != null) {
+            System.out.println("Cliente: " + p.getUtente().getNome() + " " + p.getUtente().getCognome());
+        }
+
+        if (p.getProiezione() != null) {
+            System.out.println("Data e ora: " + p.getProiezione().getDataOra());
+        }
+
+        System.out.println("Numero biglietti: " + p.getNumeroBiglietti());
+        System.out.println("Costo unitario: " + p.getCostoUnitario());
+        System.out.println("Costo totale: " + (p.getNumeroBiglietti() * p.getCostoUnitario()));
+
+    }
+    public boolean creaPrenotazione(String nome, String cognome, LocalDateTime dataOraProiezione, int numBiglietti) {
+        try {
+            ProiezioniService prj = new ProiezioniService();
+            Proiezione p = prj.cercaProiezioneDaDataOra(dataOraProiezione); //cerca la proiezione corrispondente alla data e ora passata come parametro
+
+            if(p != null) {
+                Files.writeString(Paths.get("../../../data/prenotazioni.csv"), UUID.randomUUID().toString() + ';' + nome + ';' + cognome + ';' + dataOraProiezione.toString() + ';' + numBiglietti + ';' + p.getPrezzo(), StandardOpenOption.APPEND);
+                return true;
+            }
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+        return false;
+    }
 }

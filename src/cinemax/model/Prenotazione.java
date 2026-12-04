@@ -5,19 +5,16 @@ import java.time.LocalDateTime;
 public class Prenotazione {
 
     private final String codice;
-    private final String nome;
-    private final String cognome;
+    private final Utente utente;
     private final Proiezione proiezione;
     private final int numeroBiglietti;
     private final double costoUnitario;
-    private final double costoTotale;
 
     // costruttore + getter
 
-    public Prenotazione(String codice, String nome, String cognome, Proiezione proiezione, int numeroBiglietti, double costoUnitario) {
+    public Prenotazione(String codice, Utente utente, Proiezione proiezione, int numeroBiglietti, double costoUnitario) {
         this.codice = codice;
-        this.nome = nome;
-        this.cognome = cognome;
+        this.utente = utente;
         this.proiezione = proiezione;
         this.numeroBiglietti = numeroBiglietti;
         this.costoUnitario = costoUnitario;
@@ -29,14 +26,9 @@ public class Prenotazione {
         return codice;
     }
 
-    public String getNome() {
-        return nome;
+    public Utente getUtente() {
+        return utente;
     }
-
-    public String getCognome() {
-        return cognome;
-    }
-
     public Proiezione getProiezione() {
         return proiezione;
     }
@@ -49,12 +41,15 @@ public class Prenotazione {
         return costoUnitario;
     }
 
+    public double getCostoTotale() {
+        return numeroBiglietti * costoUnitario;
 
+    }
 
     @Override
     public String toString() {
-        String cliente = (nome + " " + cognome).trim();
-        return "Prenotazione " + codice + " - cliente: " + cliente + "\n  " + proiezione + "\n  " + numeroBiglietti + " biglietti, unitario " + String.format("%.2f", costoUnitario) + " €, totale " + String.format("%.2f", costoTotale) + " €";
+        String cliente = (utente.getNome() + " " + utente.getCognome()).trim();
+        return "Prenotazione " + codice + " - cliente: " + cliente + "\n  " + proiezione + "\n  " + numeroBiglietti + " biglietti, unitario " + String.format("%.2f", costoUnitario) + " €, totale " + String.format("%.2f", getCostoTotale()) + " €, totale ";
     }
 
 }
