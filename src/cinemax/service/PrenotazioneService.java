@@ -19,6 +19,7 @@ import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.UUID;
 
 import static cinemax.model.Proiezione.FORMATO;
 
@@ -28,6 +29,7 @@ public class PrenotazioneService {
 
     public void caricaPrenotazioni() throws IOException {
         List<String> righe = Files.readAllLines(Paths.get("data", "prenotazioni.csv"));
+        ProiezioniService proiezioniService = new ProiezioniService();
         for (int i = 1; i < righe.size(); i++) {
             if (righe.get(i).isBlank()) { // salta le righe vuote
                 continue;
@@ -47,7 +49,7 @@ public class PrenotazioneService {
             Prenotazione f = new Prenotazione(c[0].trim(), c[1].trim(), // se in Prenotazione hai nome/cognome e nel CSV c'è username, qui va nome o username "",          // cognome (o aggiungi un campo/colonna dedicata se ti serve) prj, Integer.parseInt(c[3].trim()), costoUnitario);
             //c0 = codice, c1 = username, c2 = data_ora_biglietti, c3 = numero_biglietti
 
-            prenotazioni.add(p);
+            prenotazioni.add(f);
         }
     }
 

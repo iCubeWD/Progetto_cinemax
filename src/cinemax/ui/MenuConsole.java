@@ -201,6 +201,7 @@ public class MenuConsole {
 
     private void menuProiezionista(){
 
+
     }
     private void menuBigliettaio(){
 
