@@ -102,6 +102,21 @@ public class ProiezioniService {
 
     }
 
+    public boolean aggiungiProiezione(LocalDateTime dataOraProiezione, String titolo, String genere, String regista, int anno, int durataMinuti, int etaMinima, double prezzo){
+        try {
+            ProiezioniService prj = new ProiezioniService();
+            Proiezione p = prj.cercaProiezioneDaDataOra(dataOraProiezione);
+
+            if(p == null) {
+                Files.writeString(Paths.get("data", "proiezioni.csv"), "\n" + dataOraProiezione.toString() + ';' + titolo + ';' + genere + ';' + regista + ';' + anno + ';' + durataMinuti + ';' + etaMinima + ';' + prezzo, StandardOpenOption.APPEND);
+                return true;
+            }
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+        return false;
+    }
+
     public Proiezione cercaProiezioneDaDataOra(LocalDateTime dt) {
         for(Proiezione p : proiezioni)
             if(p.getDataOra() == dt)
@@ -111,7 +126,8 @@ public class ProiezioniService {
     }
 
 
-     }
+}
+
 
 
 

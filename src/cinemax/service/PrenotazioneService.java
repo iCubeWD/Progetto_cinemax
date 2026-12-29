@@ -2,13 +2,9 @@
 
 package cinemax.service;
 
-import cinemax.model.Film;
 import cinemax.model.Prenotazione;
 import cinemax.model.Proiezione;
-import cinemax.model.Ruolo;
 import cinemax.model.Utente;
-
-import cinemax.service.ProiezioniService;
 
 import java.io.IOException;
 import java.nio.file.Files;
@@ -21,8 +17,6 @@ import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.UUID;
-
-import static cinemax.model.Proiezione.FORMATO;
 
 public class PrenotazioneService {
     private final ArrayList<Prenotazione> prenotazioni = new ArrayList<Prenotazione>();
