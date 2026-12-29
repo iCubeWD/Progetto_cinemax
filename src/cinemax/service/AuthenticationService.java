@@ -68,6 +68,15 @@ public class AuthenticationService {
             return true;
 
         }
+
+    public Utente cercaPerUsername(String username) {
+        for (Utente u : utenti) {
+            if (u.getUsername().equals(username)) {
+                return u;
+            }
+        }
+        return null;
+    }
     }
 
 
