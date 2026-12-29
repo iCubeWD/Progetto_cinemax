@@ -199,12 +199,78 @@ public class MenuConsole {
     }
 
 
-    private void menuProiezionista(){
+    private void menuProiezionista() {
+        boolean esci = false;
+        while (!esci) {
+
+            System.out.println("\n=== MENU PROIEZIONISTA ===");
+            System.out.println("1) Inserire un film"); //con data e costo del biglietto
+            System.out.println("2) Modifica data di una prenotazione");
+            System.out.println("3) Elimina una proiezione");
+            System.out.println("4) Logout");
+
+            System.out.println("Scelta: ");
+
+            switch (leggiScelta()) {
+
+                case 1:
+                    //inserisciFilm();
+                    break;
+
+                case 2:
+                    //modificaDataPrenotazione();
+                    break;
+
+                case 3:
+                    //eliminaProiezione();
+                    break;
+
+                case 4:
+                    esci = true;
+                    break;
+
+                default:
+                    System.out.println("Scelta non valida, riprova.");
 
 
+            }
+
+
+        }
     }
+
     private void menuBigliettaio(){
 
+        boolean esci = false;
+        while (!esci) {
+
+            System.out.println("\n=== MENU BIGLIETTAIO ===");
+            System.out.println("1) Visualizza le prenotazioni nella data odierna"); //con data e costo del biglietto
+            System.out.println("2) Cercare una prenotazione");
+            System.out.println("3) Logout");
+
+            System.out.println("Scelta: ");
+
+            switch (leggiScelta()) {
+
+                case 1:
+                    //visualizzaPrenotazione();
+                    break;
+
+                case 2:
+                    //cercaPrenotazione();
+                    break;
+
+                case 3:
+                    esci = true;
+                    break;
+
+                default:
+                    System.out.println("Scelta non valida, riprova.");
+
+
+            }
+        }
     }
 
 
